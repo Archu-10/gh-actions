@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archana Bhattarai — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #7F77DD;
+      --purple-light: #AFA9EC;
+      --teal: #1D9E75;
+      --teal-light: #5DCAA5;
+      --amber: #EF9F27;
+      --dark: #0a0a0f;
+      --dark2: #0f0f1a;
+      --dark3: #13131f;
+      --border: rgba(255,255,255,0.07);
+      --text-muted: #5F5E5A;
+      --text-dim: #888780;
+    }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--dark);
+      color: #e2e0f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    canvas#bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 3rem 2rem 4rem;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: rgba(29,158,117,0.12);
+      color: var(--teal-light);
+      border: 0.5px solid rgba(29,158,117,0.35);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .live-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.85)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    .hero-name {
+      font-size: clamp(44px, 8vw, 72px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin-bottom: 1rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .name-archana { color: var(--purple-light); }
+    .name-bhattarai { color: var(--teal-light); }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.2px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.6s 0.25s ease both;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); }
+
+    .divider {
+      height: 0.5px;
+      background: var(--border);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s 0.35s ease both;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: background 0.2s;
+    }
+
+    .card:hover { background: rgba(255,255,255,0.05); }
+
+    .card-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .card-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: #D3D1C7;
+    }
+
+    .card-value.green { color: var(--teal-light); }
+    .card-value.purple { color: var(--purple-light); }
+    .card-value.mono {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--amber);
+      word-break: break-all;
+    }
+
+    .section-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.45s ease both;
+    }
+
+    .tag {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    .tag.p { background: rgba(127,119,221,0.12); color: var(--purple-light); border: 0.5px solid rgba(127,119,221,0.25); }
+    .tag.t { background: rgba(29,158,117,0.1); color: var(--teal-light); border: 0.5px solid rgba(29,158,117,0.25); }
+    .tag.a { background: rgba(239,159,39,0.1); color: var(--amber); border: 0.5px solid rgba(239,159,39,0.25); }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 0.5px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+      animation: fadeUp 0.6s 0.5s ease both;
+    }
+
+    .footer-left { color: var(--purple); }
+    .footer-right { color: var(--teal); }
+  </style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="page">
+  <div class="live-badge">
+    <span class="live-dot"></span>
+    Live &mdash; Auto deployed
+  </div>
+
+  <div class="hero-name">
+    <span class="name-archana">Archana</span><br>
+    <span class="name-bhattarai">Bhattarai</span>
+  </div>
+
+  <div class="hero-sub">BE Software Engineering &nbsp;&middot;&nbsp; Pokhara University &nbsp;&middot;&nbsp; Batch 2023</div>
+
+  <div class="meta-row">
+    <div class="meta-item">&#x1F4CD; Pokhara, Nepal</div>
+    <div class="meta-dot"></div>
+    <div class="meta-item">Port 8014</div>
+    <div class="meta-dot"></div>
+    <div class="meta-item">CI/CD Pipeline Demo</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-label">Status</div>
+      <div class="card-value green">&#x2713; All systems go</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Strategy</div>
+      <div class="card-value purple">Blue-green</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Commit</div>
+      <div class="card-value mono">__COMMIT_HASH__</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Deployed at</div>
+      <div class="card-value mono">__DEPLOY_TIME__</div>
+    </div>
+  </div>
+
+  <div class="section-label">Tech stack</div>
+  <div class="tags">
+    <span class="tag p">GitHub Actions</span>
+    <span class="tag t">CI/CD Pipeline</span>
+    <span class="tag a">Docker</span>
+    <span class="tag p">Linux</span>
+    <span class="tag t">Apache</span>
+    <span class="tag a">Blue-green deploy</span>
+    <span class="tag p">SSH</span>
+    <span class="tag t">Zero downtime</span>
+    <span class="tag a">Python</span>
+    <span class="tag p">WSL2</span>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">&#9679; Powered by GitHub Actions</div>
+    <div class="footer-right">Zero downtime deployment &#x2192;</div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const COLORS = ['#7F77DD','#5DCAA5','#EF9F27','#534AB7','#1D9E75','#AFA9EC','#9FE1CB','#CECBF6'];
+const particles = [];
+
+for (let i = 0; i < 70; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight * 2 - window.innerHeight,
+    size: Math.random() * 3.5 + 1,
+    speed: Math.random() * 0.8 + 0.3,
+    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    opacity: Math.random() * 0.35 + 0.08,
+    wobble: Math.random() * Math.PI * 2,
+    wobbleSpeed: Math.random() * 0.015 + 0.004,
+    wobbleAmp: Math.random() * 1.2 + 0.3,
+    shape: Math.random() > 0.55 ? 'diamond' : Math.random() > 0.4 ? 'circle' : 'dot'
+  });
+}
+
+function diamond(cx, cy, r) {
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - r);
+  ctx.lineTo(cx + r * 0.6, cy);
+  ctx.lineTo(cx, cy + r);
+  ctx.lineTo(cx - r * 0.6, cy);
+  ctx.closePath();
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.y += p.speed;
+    p.wobble += p.wobbleSpeed;
+    p.x += Math.sin(p.wobble) * p.wobbleAmp;
+    if (p.y > canvas.height + 20) {
+      p.y = -20;
+      p.x = Math.random() * canvas.width;
+    }
+    ctx.globalAlpha = p.opacity;
+    ctx.fillStyle = p.color;
+    if (p.shape === 'circle') {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (p.shape === 'diamond') {
+      diamond(p.x, p.y, p.size * 1.5);
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
